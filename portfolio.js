@@ -8,8 +8,20 @@
   const filtros = [...document.querySelectorAll(".filtro")];
   const largo = matchMedia("(min-width: 901px)");
 
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Vídeo da ficha: toca sem som quando a obra abre, pausa quando sai
+  function videos(id) {
+    obras.forEach((o) => {
+      const v = o.querySelector("video");
+      if (!v) return;
+      if (o.dataset.obra === id && largo.matches && !reduzir) { v.preload = "auto"; v.play().catch(() => {}); }
+      else v.pause();
+    });
+  }
+
   function abrir(id, rolar) {
     obras.forEach((o) => o.classList.toggle("ativa", o.dataset.obra === id));
+    videos(id);
     botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.obra === id)));
     marcos.forEach((m) => m.classList.toggle("ativa", m.dataset.obra === id));
     if (rolar) {

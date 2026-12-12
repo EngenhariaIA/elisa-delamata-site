@@ -98,3 +98,5 @@ li[data-situacao="obra"] .obra-botao-nome { color: var(--acento); }
   .momento.momento--numeros { width: auto; }
   .momento--numeros .port-numeros { gap: var(--e5); }
 }
+.obra-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--noite-2); border-radius: var(--raio-foto); }
+@media (min-width: 901px) { .obra-video video { max-height: 46vh; } }
