@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Portfólio de Built-to-Suit · Elisa Delamata Advocacia</title>
+  <meta name="description" content="Dez locações corporativas sob medida: data centers e galpões industriais, com área, prazo e ano de cada obra.">
+  <meta property="og:title" content="Portfólio de Built-to-Suit · Elisa Delamata Advocacia">
+  <meta property="og:description" content="Dez locações corporativas sob medida: data centers e galpões industriais.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#16213a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=r04">
+  <link rel="stylesheet" href="portfolio.css?v=r04">
+</head>
+<body class="pagina-portfolio">
+
+<header class="topo">
+  <a href="index.html" class="marca" aria-label="Elisa Delamata Advocacia, página inicial">
+    <img src="assets/logo-claro.svg" alt="Elisa Delamata" class="marca-logo">
+  </a>
+  <nav class="menu" id="menu" aria-label="Páginas">
+    <a href="index.html#inicio">Built-to-Suit</a>
+    <a href="portfolio.html" aria-current="page">Portfólio</a>
+    <a href="index.html#areas">Áreas</a>
+    <a href="index.html#escritorio">Sobre</a>
+  </nav>
+  <a href="#conversa" class="botao botao--topo">Agendar conversa</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+  <!-- Filme: voo sobre um conjunto de galpões e data center ao entardecer -->
+  <section id="inicio" class="cine" data-filme="portfolio" style="--altura: 520svh" aria-label="Portfólio de Built-to-Suit">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/portfolio/poster.webp" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.3" data-lado="esquerda">
+        <h1>Portfólio de Built-to-Suit</h1>
+        <p class="apoio">Data centers e galpões industriais construídos sob medida para quem vai ocupar.</p>
+        <div class="acoes">
+          <a href="#explorar" class="botao botao--secundario">Ver as obras</a>
+        </div>
+      </div>
+
+      <div class="momento momento--direita" data-de="0.34" data-ate="0.64" data-lado="direita">
+        <h2>Contratos longos, obras entregues</h2>
+        <p>Locações de 10 a 17 anos, de 5.000 a 30.000 m² construídos, entre Vinhedo, Osasco e Paulínia.</p>
+      </div>
+
+      <div class="momento momento--numeros" data-de="0.68" data-ate="1" data-lado="esquerda">
+        <dl class="port-numeros">
+          <div><dt>locações corporativas</dt><dd>10</dd></div>
+          <div><dt>m² entregues</dt><dd>130.700</dd></div>
+          <div><dt>m² em obra</dt><dd>26.000</dd></div>
+          <div><dt>data centers da Ascenty</dt><dd>5</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao port-explorar" id="explorar" aria-labelledby="explorar-titulo">
+    <div class="contem">
+      <h2 id="explorar-titulo">Cada obra, do contrato à entrega</h2>
+      <div class="port-filtros" role="group" aria-label="Filtrar obras">
+        <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="dc" aria-pressed="false">Data centers</button>
+        <button type="button" class="filtro" data-filtro="galpao" aria-pressed="false">Galpões industriais</button>
+        <button type="button" class="filtro" data-filtro="obra" aria-pressed="false">Em construção</button>
+      </div>
+
+      <div class="port-grade">
+        <ol class="port-lista" aria-label="Obras">
+        <li data-tipo="dc" data-situacao="obra"><button type="button" class="obra-botao" data-obra="vin03" aria-controls="obra-vin03" aria-pressed="true">
+          <span class="obra-botao-nome">Ascenty, Data Center VIN03</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 26.000 m² · em obra</span>
+          <span class="obra-barra" style="--p:86.7%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="galpao" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="dux" aria-controls="obra-dux" aria-pressed="false">
+          <span class="obra-botao-nome">DUX</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 30.000 m² · 2026</span>
+          <span class="obra-barra" style="--p:100.0%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="galpao" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="age" aria-controls="obra-age" aria-pressed="false">
+          <span class="obra-botao-nome">AGE do Brasil</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 5.000 m² · 2025</span>
+          <span class="obra-barra" style="--p:16.7%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="galpao" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="cosmo2" aria-controls="obra-cosmo2" aria-pressed="false">
+          <span class="obra-botao-nome">Cosmo Cosméticos, unidade 2</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 19.000 m² · 2024</span>
+          <span class="obra-barra" style="--p:63.3%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="dc" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="sp4" aria-controls="obra-sp4" aria-pressed="false">
+          <span class="obra-botao-nome">Ascenty, Data Center São Paulo 4</span>
+          <span class="obra-botao-dados">Osasco/SP · 8.000 m² · 2023</span>
+          <span class="obra-barra" style="--p:26.7%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="galpao" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="cosmo1" aria-controls="obra-cosmo1" aria-pressed="false">
+          <span class="obra-botao-nome">Cosmo Cosméticos, unidade 1</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 5.500 m² · 2021</span>
+          <span class="obra-barra" style="--p:18.3%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="dc" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="vin2" aria-controls="obra-vin2" aria-pressed="false">
+          <span class="obra-botao-nome">Ascenty, Data Center Vinhedo 2</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 25.000 m² · 2019</span>
+          <span class="obra-barra" style="--p:83.3%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="dc" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="vin1" aria-controls="obra-vin1" aria-pressed="false">
+          <span class="obra-botao-nome">Ascenty, Data Center Vinhedo 1</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 23.000 m² · 2019</span>
+          <span class="obra-barra" style="--p:76.7%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="dc" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="pln" aria-controls="obra-pln" aria-pressed="false">
+          <span class="obra-botao-nome">Ascenty, Data Center Paulínia</span>
+          <span class="obra-botao-dados">Paulínia/SP · 7.600 m² · 2019</span>
+          <span class="obra-barra" style="--p:25.3%" aria-hidden="true"></span>
+        </button></li>
+        <li data-tipo="galpao" data-situacao="entregue"><button type="button" class="obra-botao" data-obra="nidec" aria-controls="obra-nidec" aria-pressed="false">
+          <span class="obra-botao-nome">Nidec</span>
+          <span class="obra-botao-dados">Vinhedo/SP · 7.600 m² · 2012</span>
+          <span class="obra-barra" style="--p:25.3%" aria-hidden="true"></span>
+        </button></li>
+        </ol>
+        <div class="port-fichas" aria-live="polite">
+      <article class="obra" id="obra-vin03" data-obra="vin03" data-tipo="dc" data-situacao="obra">
+        <div class="obra-placa" aria-hidden="true"><span class="obra-placa-num">26.000</span><span class="obra-placa-un">m² construídos</span></div>
+        <div class="obra-texto">
+          <h3>Ascenty, Data Center VIN03</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Data center</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>26.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>15 anos</dd></div>
+            <div><dt>Situação</dt><dd>Contratado em julho de 2026, entrega prevista para junho de 2027</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-dux" data-obra="dux" data-tipo="galpao" data-situacao="entregue">
+        <div class="obra-placa" aria-hidden="true"><span class="obra-placa-num">30.000</span><span class="obra-placa-un">m² construídos</span></div>
+        <div class="obra-texto">
+          <h3>DUX</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Galpão industrial</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>30.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>15 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2026</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-age" data-obra="age" data-tipo="galpao" data-situacao="entregue">
+        <figure class="obra-foto"><img src="assets/img/obras/age.webp" alt="Galpão da AGE do Brasil em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Galpão da AGE do Brasil em Vinhedo. Foto: Fazenda Bahia.</figcaption></figure>
+        <div class="obra-texto">
+          <h3>AGE do Brasil</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Galpão industrial</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>5.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>10 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2025</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-cosmo2" data-obra="cosmo2" data-tipo="galpao" data-situacao="entregue">
+        <figure class="obra-foto"><img src="assets/img/obras/cosmo.webp" alt="Galpão da Cosmo Cosméticos em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Galpão da Cosmo Cosméticos em Vinhedo. Foto: Fazenda Bahia.</figcaption></figure>
+        <div class="obra-texto">
+          <h3>Cosmo Cosméticos, unidade 2</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Galpão industrial</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>19.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>12 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2024</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-sp4" data-obra="sp4" data-tipo="dc" data-situacao="entregue">
+        <div class="obra-placa" aria-hidden="true"><span class="obra-placa-num">8.000</span><span class="obra-placa-un">m² construídos</span></div>
+        <div class="obra-texto">
+          <h3>Ascenty, Data Center São Paulo 4</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Data center</dd></div>
+            <div><dt>Local</dt><dd>Osasco/SP</dd></div>
+            <div><dt>Área construída</dt><dd>8.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>15 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2023</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-cosmo1" data-obra="cosmo1" data-tipo="galpao" data-situacao="entregue">
+        <figure class="obra-foto"><img src="assets/img/obras/cosmo.webp" alt="Galpão da Cosmo Cosméticos em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Galpão da Cosmo Cosméticos em Vinhedo. Foto: Fazenda Bahia.</figcaption></figure>
+        <div class="obra-texto">
+          <h3>Cosmo Cosméticos, unidade 1</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Galpão industrial</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>5.500 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>10 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2021</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-vin2" data-obra="vin2" data-tipo="dc" data-situacao="entregue">
+        <figure class="obra-foto"><img src="assets/img/obras/ascenty-vinhedo.webp" alt="Data centers da Ascenty em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Data centers da Ascenty em Vinhedo. Foto: Fazenda Bahia.</figcaption></figure>
+        <div class="obra-texto">
+          <h3>Ascenty, Data Center Vinhedo 2</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Data center</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>25.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>15 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2019</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-vin1" data-obra="vin1" data-tipo="dc" data-situacao="entregue">
+        <figure class="obra-foto"><img src="assets/img/obras/ascenty-vinhedo.webp" alt="Data centers da Ascenty em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Data centers da Ascenty em Vinhedo. Foto: Fazenda Bahia.</figcaption></figure>
+        <div class="obra-texto">
+          <h3>Ascenty, Data Center Vinhedo 1</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Data center</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>23.000 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>15 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2019</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-pln" data-obra="pln" data-tipo="dc" data-situacao="entregue">
+        <div class="obra-placa" aria-hidden="true"><span class="obra-placa-num">7.600</span><span class="obra-placa-un">m² construídos</span></div>
+        <div class="obra-texto">
+          <h3>Ascenty, Data Center Paulínia</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Data center</dd></div>
+            <div><dt>Local</dt><dd>Paulínia/SP</dd></div>
+            <div><dt>Área construída</dt><dd>7.600 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>15 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2019</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="obra" id="obra-nidec" data-obra="nidec" data-tipo="galpao" data-situacao="entregue">
+        <figure class="obra-foto"><img src="assets/img/obras/nidec.webp" alt="Fábrica da Nidec em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Fábrica da Nidec em Vinhedo. Foto: Fazenda Bahia.</figcaption></figure>
+        <div class="obra-texto">
+          <h3>Nidec</h3>
+          <dl class="obra-dados">
+            <div><dt>Tipo</dt><dd>Galpão industrial</dd></div>
+            <div><dt>Local</dt><dd>Vinhedo/SP</dd></div>
+            <div><dt>Área construída</dt><dd>7.600 m²</dd></div>
+            <div><dt>Prazo da locação</dt><dd>17 anos</dd></div>
+            <div><dt>Conclusão</dt><dd>Concluída em 2012</dd></div>
+          </dl>
+        </div>
+      </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao port-tempo" aria-labelledby="tempo-titulo">
+    <div class="contem">
+      <h2 id="tempo-titulo">De 2012 a 2027, obra por obra</h2>
+      <p>O tamanho de cada ponto acompanha a área construída; toque em um ponto para abrir a obra.</p>
+      <div class="linha-tempo">
+        <ol class="linha-tempo-eixo">
+          <li class="marco-ano" style="--x:0.0%"><div class="marco-pontos"><button type="button" class="marco" data-obra="nidec" style="--t:25px" aria-label="Nidec, 7.600 m²"></button></div><span class="marco-rotulo">2012</span></li>
+          <li class="marco-ano" style="--x:46.67%"><div class="marco-pontos"><button type="button" class="marco" data-obra="vin2" style="--t:34px" aria-label="Ascenty, Data Center Vinhedo 2, 25.000 m²"></button><button type="button" class="marco" data-obra="vin1" style="--t:33px" aria-label="Ascenty, Data Center Vinhedo 1, 23.000 m²"></button><button type="button" class="marco" data-obra="pln" style="--t:25px" aria-label="Ascenty, Data Center Paulínia, 7.600 m²"></button></div><span class="marco-rotulo">2019</span></li>
+          <li class="marco-ano" style="--x:60.0%"><div class="marco-pontos"><button type="button" class="marco" data-obra="cosmo1" style="--t:23px" aria-label="Cosmo Cosméticos, unidade 1, 5.500 m²"></button></div><span class="marco-rotulo">2021</span></li>
+          <li class="marco-ano" style="--x:73.33%"><div class="marco-pontos"><button type="button" class="marco" data-obra="sp4" style="--t:25px" aria-label="Ascenty, Data Center São Paulo 4, 8.000 m²"></button></div><span class="marco-rotulo">2023</span></li>
+          <li class="marco-ano" style="--x:80.0%"><div class="marco-pontos"><button type="button" class="marco" data-obra="cosmo2" style="--t:32px" aria-label="Cosmo Cosméticos, unidade 2, 19.000 m²"></button></div><span class="marco-rotulo">2024</span></li>
+          <li class="marco-ano" style="--x:86.67%"><div class="marco-pontos"><button type="button" class="marco" data-obra="age" style="--t:23px" aria-label="AGE do Brasil, 5.000 m²"></button></div><span class="marco-rotulo">2025</span></li>
+          <li class="marco-ano" style="--x:93.33%"><div class="marco-pontos"><button type="button" class="marco" data-obra="dux" style="--t:36px" aria-label="DUX, 30.000 m²"></button></div><span class="marco-rotulo">2026</span></li>
+          <li class="marco-ano" style="--x:100.0%"><div class="marco-pontos"><button type="button" class="marco marco--obra" data-obra="vin03" style="--t:34px" aria-label="Ascenty, Data Center VIN03, 26.000 m²"></button></div><span class="marco-rotulo">2027</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao port-outras" aria-labelledby="outras-titulo">
+    <div class="contem port-outras-grade">
+      <h2 id="outras-titulo">Outras locações</h2>
+      <ul class="port-outras-lista">
+        <li><strong>15 salas comerciais</strong> de 75 m² no Bay Park Mall, em Vinhedo/SP</li>
+        <li><strong>25 apartamentos</strong> residenciais em São Paulo</li>
+        <li><strong>5 lojas comerciais</strong> em São Paulo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao port-conversa" id="conversa" aria-labelledby="conversa-titulo">
+    <div class="contem">
+      <h2 id="conversa-titulo">Recebeu uma proposta de Built-to-Suit?</h2>
+      <p>Proprietário, ocupante ou investidor: a conversa começa pelo terreno, pelo contrato e pelo imposto de cada caminho.</p>
+      <div class="acoes">
+        <a class="botao" data-whats href="index.html#contato">Agendar uma conversa</a>
+        <a class="botao botao--secundario" href="index.html#contato">Escrever um e-mail</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <img src="assets/logo-claro.svg" alt="Elisa Delamata" class="rodape-logo">
+    <p class="regua">Terreno · Contrato · Fornecedores · Obra · Receita Federal · Matrícula</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Atendimento</p>
+        <p>Presencial e on-line</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="index.html#contato">WhatsApp</a></p>
+        <p><a href="mailto:contato@elisadelamata.com">contato@elisadelamata.com</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Elisa Delamata Advocacia</p>
+        <p>OAB/SP 231.751</p>
+        <p>© <span data-ano>2026</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=r04"></script>
+<script src="app.js?v=r04"></script>
+<script src="portfolio.js?v=r04"></script>
+</body>
+</html>

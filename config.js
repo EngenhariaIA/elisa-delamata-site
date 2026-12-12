@@ -18,6 +18,7 @@ window.SITE = {
   // Um filme por capítulo. total = quantidade de quadros de cada pasta.
   filmes: {
     abertura: { total: 160, desktop: "assets/frames/desktop/f_{n}.webp", mobile: "assets/frames/mobile/f_{n}.webp" },
+    portfolio: { total: 120, desktop: "assets/frames/portfolio/desktop/f_{n}.webp", mobile: "assets/frames/portfolio/mobile/f_{n}.webp" },
     areas: { total: 150, desktop: "assets/frames/areas/desktop/f_{n}.webp", mobile: "assets/frames/areas/mobile/f_{n}.webp" },
     escritorio: { total: 150, desktop: "assets/frames/escritorio/desktop/f_{n}.webp", mobile: "assets/frames/escritorio/mobile/f_{n}.webp" },
   },

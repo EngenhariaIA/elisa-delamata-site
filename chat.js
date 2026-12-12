@@ -26,7 +26,7 @@
       ],
     },
     bts: {
-      msg: ["O Built-to-Suit é o centro do trabalho do escritório: já são 12 operações acompanhadas.",
+      msg: ["O Built-to-Suit é o centro do trabalho do escritório: são dez locações corporativas sob medida, entre data centers e galpões industriais, nove entregues e uma em obra.",
         "Atendo o dono do terreno, o ocupante e o investidor, do imóvel regular e do contrato BTS até a averbação da construção e o registro da locação na matrícula."],
       assunto: "uma proposta de Built-to-Suit",
     },

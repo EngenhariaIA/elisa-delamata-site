@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/poster.jpg">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=r04">
 </head>
 <body>
 
@@ -25,6 +25,7 @@
   </a>
   <nav class="menu" id="menu" aria-label="Seções">
     <a href="#inicio">Built-to-Suit</a>
+    <a href="portfolio.html">Portfólio</a>
     <a href="#areas">Áreas</a>
     <a href="#escritorio">Sobre</a>
   </nav>
@@ -91,18 +92,28 @@
     </div>
   </section>
 
-  <!-- Operações: o número grande e os nomes -->
+  <!-- Operações: o portfólio de Built-to-Suit -->
   <section id="operacoes" class="secao secao--operacoes" data-secao="lista">
     <div class="contem operacoes-grade">
-      <p class="numero-grande" data-revelar><span data-contar="12">12</span></p>
+      <p class="numero-grande" data-revelar><span data-contar="10">10</span></p>
       <div data-revelar>
-        <h2>Operações de Built-to-Suit acompanhadas</h2>
-        <p>Atendo os dois lados da operação: o proprietário que constrói e o ocupante que aluga, além do investidor.</p>
-        <ul class="itens">
-          <li class="item"><div><h3>BTS DUX</h3><p data-amostra>Locação sob medida acompanhada do contrato ao registro</p></div></li>
-          <li class="item"><div><h3>BTS Cosmo</h3><p data-amostra>Locação sob medida acompanhada do contrato ao registro</p></div></li>
-          <li class="item" data-amostra><div><h3>Outras dez operações</h3><p>Lista completa em breve</p></div></li>
-        </ul>
+        <h2>Built-to-suit, data centers e galpões industriais</h2>
+        <p>Dez locações corporativas sob medida: nove entregues, com cerca de 131 mil m² construídos, e um data center em obra. Atendo os dois lados da operação, o proprietário que constrói e o ocupante que aluga, além do investidor.</p>
+        <div class="obras-fotos">
+          <a class="obras-foto-link" href="portfolio.html#obra-vin2"><figure><img src="assets/img/obras/ascenty-vinhedo.webp" alt="Vista aérea de dois galpões de data center da Ascenty em Vinhedo" width="345" height="255" loading="lazy"><figcaption>Ascenty, Vinhedo</figcaption></figure></a>
+          <a class="obras-foto-link" href="portfolio.html#obra-cosmo2"><figure><img src="assets/img/obras/cosmo.webp" alt="Galpão da Cosmo Cosméticos visto do alto" width="345" height="255" loading="lazy"><figcaption>Cosmo Cosméticos</figcaption></figure></a>
+          <a class="obras-foto-link" href="portfolio.html#obra-age"><figure><img src="assets/img/obras/age.webp" alt="Galpão industrial da AGE do Brasil visto do alto" width="345" height="255" loading="lazy"><figcaption>AGE do Brasil</figcaption></figure></a>
+          <a class="obras-foto-link" href="portfolio.html#obra-nidec"><figure><img src="assets/img/obras/nidec.webp" alt="Fábrica da Nidec vista do alto" width="345" height="255" loading="lazy"><figcaption>Nidec</figcaption></figure></a>
+        </div>
+        <h3 class="fichas-titulo">Em construção</h3>
+        <ol class="fichas fichas--obra">
+          <li class="ficha"><h3>Ascenty, Data Center VIN03</h3><p><span>Vinhedo/SP</span><span>26.000 m² construídos</span><span>contrato de 15 anos</span><span>contratado em julho de 2026, entrega prevista para junho de 2027</span></p></li>
+        </ol>
+        <h3 class="fichas-titulo">Entregues</h3>
+        <p class="fichas-outras">DUX, AGE do Brasil, Cosmo Cosméticos (duas unidades), Nidec e quatro data centers da Ascenty, em Vinhedo, Osasco e Paulínia.</p>
+        <div class="acoes acoes--portfolio">
+          <a class="botao" href="portfolio.html">Ver o portfólio completo</a>
+        </div>
       </div>
     </div>
   </section>
@@ -267,8 +278,8 @@
   <div class="chat-opcoes"></div>
 </section>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
-<script src="chat.js"></script>
+<script src="config.js?v=r04"></script>
+<script src="app.js?v=r04"></script>
+<script src="chat.js?v=r04"></script>
 </body>
 </html>
