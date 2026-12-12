@@ -51,7 +51,7 @@
       assunto: "o efeito da Reforma Tributária no aluguel",
     },
     atendimento: {
-      msg: ["O atendimento é presencial em Vinhedo/SP ou on-line.",
+      msg: ["O atendimento é presencial ou on-line.",
         "O trabalho é consultivo e preventivo: o ideal é conversar antes da assinatura. Cada caso é avaliado em conversa, sem resposta pronta."],
       assunto: "uma operação imobiliária",
     },
@@ -122,8 +122,12 @@
   // O botão aparece depois da primeira tela e some sobre o formulário, para não cobrir o "Enviar"
   const form = document.querySelector(".form");
   let formNaTela = false;
+  // No celular o botão também some dentro dos filmes, onde os textos e botões ocupam a base da tela
+  const celular = matchMedia("(max-width: 760px)");
+  const cines = [...document.querySelectorAll(".cine")];
+  const dentroDeFilme = () => cines.some((c) => { const r = c.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; });
   const atualizar = () => {
-    abrir.classList.toggle("visivel", chat.hidden && scrollY > innerHeight * 0.6 && !formNaTela);
+    abrir.classList.toggle("visivel", chat.hidden && scrollY > innerHeight * 0.6 && !formNaTela && !(celular.matches && dentroDeFilme()));
   };
   if (form && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; atualizar(); }).observe(form);
   addEventListener("scroll", atualizar, { passive: true });

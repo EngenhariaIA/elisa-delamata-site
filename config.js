@@ -15,9 +15,12 @@ window.SITE = {
     falha: "Não foi possível enviar agora. Escreva para contato@elisadelamata.com ou chame no WhatsApp.",
   },
 
-  frames: {
-    total: 160,
-    desktop: "assets/frames/desktop/f_{n}.webp",
-    mobile: "assets/frames/mobile/f_{n}.webp",
+  // Um filme por capítulo. total = quantidade de quadros de cada pasta.
+  filmes: {
+    abertura: { total: 160, desktop: "assets/frames/desktop/f_{n}.webp", mobile: "assets/frames/mobile/f_{n}.webp" },
+    areas: { total: 150, desktop: "assets/frames/areas/desktop/f_{n}.webp", mobile: "assets/frames/areas/mobile/f_{n}.webp" },
+    escritorio: { total: 150, desktop: "assets/frames/escritorio/desktop/f_{n}.webp", mobile: "assets/frames/escritorio/mobile/f_{n}.webp" },
   },
+  // Compatibilidade com a verificação do pacote (aponta para o primeiro filme)
+  frames: { total: 160, desktop: "assets/frames/desktop/f_{n}.webp", mobile: "assets/frames/mobile/f_{n}.webp" },
 };

@@ -1,20 +1,20 @@
 /* ── Tokens: design system Elisa Delamata (papel, linho, pedra, noite, ardósia, coral). Toda cor e fonte passam por aqui. ── */
 :root {
-  --fundo: #f7f4ef;          /* papel */
-  --superficie: #ede7dd;     /* linho */
-  --superficie-2: #e4dccf;
-  --texto: #16213a;          /* noite */
-  --texto-2: #3b4a63;        /* ardósia */
-  --texto-3: #5b6577;        /* cinza */
-  --linha: rgb(22 33 58 / 0.1);
-  --linha-forte: rgb(22 33 58 / 0.24);
+  --fundo: #16213a;          /* noite: o site inteiro vive no tom dos filmes */
+  --superficie: #1d2a47;     /* um degrau acima da noite */
+  --superficie-2: #24324f;
+  --texto: #f3efe8;          /* marfim */
+  --texto-2: #d3cabb;        /* pedra */
+  --texto-3: #a7adba;        /* cinza claro sobre noite */
+  --linha: rgb(243 239 232 / 0.12);
+  --linha-forte: rgb(243 239 232 / 0.3);
 
   /* Um acento: coral (ação principal e números das etapas) */
   --acento: #e0705a;
   --acento-texto: #16213a;   /* noite sobre coral: contraste > 4,5:1 */
-  --acento-profundo: #a8432e;/* coral profundo: números e links sobre papel */
-  --foco: #a8432e;
-  --erro: #a8432e;
+  --acento-profundo: #e0705a;/* sobre noite o coral já tem contraste */
+  --foco: #f3efe8;
+  --erro: #f0a08e;
 
   /* Abertura e chat: tema noite */
   --noite: #16213a;
@@ -316,8 +316,8 @@ h1 { font-size: clamp(40px, 5.6vw, 84px); }
 .topo:not(.rolou) .menu a { color: var(--marfim); }
 .topo:not(.rolou) .menu-botao { color: var(--marfim); border-color: var(--marfim-40); }
 
-/* Momentos no céu (metade de cima do quadro), longe do canteiro */
-.momento { bottom: auto; top: clamp(104px, 17svh, 176px); }
+/* Abertura: momentos no céu (metade de cima do quadro), longe do canteiro */
+.cine[data-filme="abertura"] .momento { bottom: auto; top: clamp(104px, 17svh, 176px); }
 .cine-sombra--topo { background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 72%, transparent), transparent 46%); }
 .cine-sombra--base { background: linear-gradient(to top, color-mix(in srgb, var(--fundo) 40%, transparent), transparent 24%); }
 
@@ -351,7 +351,7 @@ h1 { font-size: clamp(40px, 5.6vw, 84px); }
 }
 .chat-abrir:hover { background: var(--noite-2); }
 .chat-abrir:active { transform: scale(0.98); }
-.chat-abrir:focus-visible { outline-color: var(--acento-profundo); }
+.chat-abrir:focus-visible { outline-color: var(--marfim); }
 .js .chat-abrir { opacity: 0; pointer-events: none; }
 .js .chat-abrir.visivel { opacity: 1; pointer-events: auto; }
 .chat {
@@ -368,7 +368,7 @@ h1 { font-size: clamp(40px, 5.6vw, 84px); }
 .chat-corpo { overflow-y: auto; padding: var(--e5); display: flex; flex-direction: column; gap: var(--e3); }
 .chat-msg { margin: 0; max-width: 90%; padding: var(--e3) var(--e4); border-radius: var(--raio); font-size: 15px; line-height: 1.5; }
 .chat-msg--escritorio { background: var(--superficie); color: var(--texto); align-self: flex-start; }
-.chat-msg--visitante { background: var(--noite); color: var(--marfim); align-self: flex-end; }
+.chat-msg--visitante { background: var(--acento); color: var(--acento-texto); align-self: flex-end; }
 .chat-opcoes { display: flex; flex-wrap: wrap; gap: var(--e2); padding: var(--e4) var(--e5) var(--e5); border-top: 1px solid var(--linha); }
 .chat-opcao {
   font: 500 15px/1.3 var(--fonte-texto); color: var(--texto); background: transparent; text-align: left; text-decoration: none;
@@ -385,5 +385,83 @@ h1 { font-size: clamp(40px, 5.6vw, 84px); }
 }
 @media (max-width: 560px) {
   .passos--seis { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
-  .momento, .momento--direita { top: clamp(88px, 14svh, 120px); bottom: auto; }
+  .cine[data-filme="abertura"] .momento { top: clamp(88px, 14svh, 120px); bottom: auto; }
+}
+
+/* ── r03: o site inteiro em rolagem ─────────────────────────────────────── */
+.cine-sombra--base { background: linear-gradient(to top, color-mix(in srgb, var(--fundo) 82%, transparent) 0%, color-mix(in srgb, var(--fundo) 40%, transparent) 30%, transparent 56%); }
+.cine[data-filme="abertura"] .cine-sombra--base { background: linear-gradient(to top, color-mix(in srgb, var(--fundo) 60%, transparent), transparent 26%); }
+.momento h2 { font-size: clamp(30px, 3.4vw, 52px); margin-bottom: var(--e4); }
+.momento p { color: var(--texto); font-size: clamp(16px, 1.2vw, 19px); max-width: 40ch; }
+.momento .acoes { margin-top: var(--e5); }
+
+/* Etapas do BTS dentro do filme */
+.etapa-num { display: block; font-family: var(--fonte-titulo); font-size: clamp(64px, 7vw, 112px); line-height: 0.9; color: var(--acento); margin: 0 0 var(--e3); font-variant-numeric: lining-nums; }
+.etapa-titulo { font-size: clamp(34px, 4vw, 60px); }
+.momento--etapa .botao { margin-top: var(--e3); }
+
+/* Assinatura: a régua das seis etapas acompanha o voo */
+.regua-filme {
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(24px, 5svh, 48px);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--e3);
+  list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--marfim-40);
+  transition: opacity var(--medio) var(--ease);
+}
+.js .regua-filme { opacity: 0; }
+.cine.com-regua .regua-filme { opacity: 1; }
+.regua-filme li { border-top: 2px solid var(--marfim-20); padding-top: var(--e2); transition: color var(--medio) var(--ease), border-color var(--medio) var(--ease); }
+.regua-filme li.feita { border-color: var(--acento); }
+.regua-filme li.agora { color: var(--marfim); }
+
+/* Operações: o número que importa, grande */
+.operacoes-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
+.numero-grande { font-family: var(--fonte-titulo); font-size: clamp(140px, 20vw, 300px); line-height: 0.85; color: var(--acento); margin: 0; font-variant-numeric: lining-nums; position: sticky; top: 120px; }
+.secao--operacoes .itens { margin-top: var(--e6); }
+
+/* Perfil dentro do filme do escritório */
+.momento--perfil { display: grid; grid-template-columns: clamp(120px, 12vw, 180px) minmax(0, 1fr); gap: var(--e5); align-items: end; width: min(720px, calc(100% - 2 * var(--gutter))); }
+.perfil-foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio-foto); }
+.momento .fatos { border-color: var(--linha-forte); margin-top: 0; }
+.momento .fatos dd { color: var(--texto); }
+.momento .livros { grid-template-columns: 88px 88px; margin: 0 0 var(--e5); }
+.momento .livros img { width: 88px; }
+.momento--fim .acoes { flex-wrap: wrap; }
+
+/* Topo sobre noite: sempre a logo clara */
+.topo.rolou { background: var(--fundo); }
+.rodape-logo { opacity: 0.95; }
+
+/* Sem JavaScript ou com movimento reduzido: os capítulos viram blocos estáticos legíveis */
+html:not(.js) .cine { height: auto; }
+html:not(.js) .cine-palco { position: relative; height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--e8); padding: var(--e10) var(--gutter) var(--e9); }
+html:not(.js) .momento, html:not(.js) .momento ~ .momento { display: block; position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; width: min(720px, 100%); }
+html:not(.js) .regua-filme { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cine { height: auto; }
+  .cine-palco { position: relative; height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--e8); padding: var(--e10) var(--gutter) var(--e9); }
+  .js .momento, .momento ~ .momento { display: block; position: relative; inset: auto; top: auto; bottom: auto; left: auto; right: auto; width: min(720px, 100%); opacity: 1; transform: none; pointer-events: auto; }
+  .regua-filme { display: none; }
+}
+
+@media (max-width: 900px) {
+  .operacoes-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e5); }
+  .numero-grande { position: static; }
+}
+@media (max-width: 760px) {
+  .regua-filme { font-size: 0; gap: var(--e1); bottom: 16px; }
+  .regua-filme li { padding-top: 0; }
+  .cine:not([data-filme="abertura"]) .momento { bottom: clamp(32px, 7svh, 64px); }
+  .momento--perfil { grid-template-columns: 96px minmax(0, 1fr); gap: var(--e4); }
+  .momento h2 { font-size: clamp(28px, 8vw, 36px); }
+  .momento--fim .acoes .botao { width: 100%; }
+}
+
+/* Abertura: céu e base mais escuros para o texto e a régua ficarem legíveis em telas baixas */
+.cine[data-filme="abertura"] .cine-sombra--topo { background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 82%, transparent) 0%, color-mix(in srgb, var(--fundo) 55%, transparent) 38%, transparent 66%); }
+.cine[data-filme="abertura"] .cine-sombra--base { background: linear-gradient(to top, color-mix(in srgb, var(--fundo) 85%, transparent) 0%, transparent 22%); }
+
+/* Celular: o quadro é estreito, então o escurecimento cobre mais altura atrás do texto */
+@media (max-width: 760px) {
+  .cine[data-filme="abertura"] .cine-sombra--topo { background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 88%, transparent) 0%, color-mix(in srgb, var(--fundo) 70%, transparent) 55%, transparent 85%); }
+  .cine:not([data-filme="abertura"]) .cine-sombra--base { background: linear-gradient(to top, color-mix(in srgb, var(--fundo) 92%, transparent) 0%, color-mix(in srgb, var(--fundo) 70%, transparent) 45%, transparent 80%); }
 }
