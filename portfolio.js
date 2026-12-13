@@ -19,6 +19,17 @@
     });
   }
 
+  // Troca entre os vídeos da mesma ficha (ex.: DUX, obra e pronta)
+  document.querySelectorAll(".obra-video-troca").forEach((g) => {
+    const fig = g.closest(".obra-video"), v = fig.querySelector("video"), leg = fig.querySelector("figcaption");
+    g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      v.src = b.dataset.src; v.poster = b.dataset.poster;
+      v.setAttribute("aria-label", b.dataset.alt); leg.textContent = b.dataset.legenda;
+      v.play().catch(() => {});
+    }));
+  });
+
   function abrir(id, rolar) {
     obras.forEach((o) => o.classList.toggle("ativa", o.dataset.obra === id));
     videos(id);

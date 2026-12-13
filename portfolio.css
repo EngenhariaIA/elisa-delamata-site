@@ -100,3 +100,8 @@ li[data-situacao="obra"] .obra-botao-nome { color: var(--acento); }
 }
 .obra-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--noite-2); border-radius: var(--raio-foto); }
 @media (min-width: 901px) { .obra-video video { max-height: 46vh; } }
+.obra-video-troca { display: flex; gap: var(--e2); margin-top: var(--e2); }
+.obra-video-troca button { font: inherit; font-size: 14px; min-height: 40px; padding: 0 var(--e4); border-radius: 999px; border: 1px solid var(--linha-forte); background: transparent; color: var(--texto-2); cursor: pointer; transition: background var(--rapido), color var(--rapido); }
+.obra-video-troca button:hover { background: var(--superficie); }
+.obra-video-troca button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+.obra-video-troca button:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
