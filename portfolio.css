@@ -13,7 +13,7 @@
 .filtro { font: inherit; font-size: 15px; min-height: 44px; padding: var(--e2) var(--e4); border-radius: 999px; border: 1px solid var(--linha-forte); background: transparent; color: var(--texto-2); cursor: pointer; transition: background var(--rapido), color var(--rapido); }
 .filtro:hover { background: var(--superficie); }
 .filtro[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
-.filtro:focus-visible, .obra-botao:focus-visible, .marco:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+.filtro:focus-visible, .obra-botao:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
 
 /* Lista + ficha */
 .port-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); align-items: start; }
@@ -48,19 +48,57 @@ li[data-situacao="obra"] .obra-botao-nome { color: var(--acento); }
 .obra-dados dt { font-size: 14px; color: var(--texto-3); }
 .obra-dados dd { margin: var(--e1) 0 0; color: var(--texto); font-variant-numeric: lining-nums tabular-nums; }
 
-/* Linha do tempo */
+/* Linha do tempo: régua de anos + painel do ano escolhido */
 .port-tempo p { color: var(--texto-2); max-width: 60ch; }
-.linha-tempo { margin-top: var(--e8); padding: 0 var(--e5); }
-.linha-tempo-eixo { list-style: none; margin: 0; padding: 0; position: relative; height: 140px; border-bottom: 1px solid var(--linha-forte); }
-.marco-ano { position: absolute; left: var(--x); bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
-.marco-pontos { display: flex; flex-direction: column-reverse; align-items: center; gap: var(--e1); margin-bottom: var(--e3); }
-.marco { width: var(--t); height: var(--t); border-radius: 50%; border: 1px solid var(--texto-2); background: var(--marfim-20); cursor: pointer; padding: 0; transition: transform var(--rapido), background var(--rapido); }
-.marco:hover { transform: scale(1.12); }
-.marco--obra { border-style: dashed; border-color: var(--acento); background: transparent; }
-.marco.ativa { background: var(--acento); border-color: var(--acento); }
-.marco-rotulo { position: absolute; top: calc(100% + var(--e3)); font-size: 14px; color: var(--texto-3); font-variant-numeric: lining-nums; }
+.tempo { margin-top: var(--e7); }
+.tempo-regua { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: var(--e4); }
+.tempo-passo { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha-forte); background: transparent; color: var(--texto); font: inherit; font-size: 18px; cursor: pointer; transition: background var(--rapido), opacity var(--rapido); }
+.tempo-passo:hover { background: var(--superficie); }
+.tempo-passo:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.tempo-trilho { position: relative; height: 88px; margin: 0 36px; }
+.tempo-trilho::before, .tempo-trilho-cheio { content: ""; position: absolute; left: 0; top: 20px; height: 2px; background: var(--linha-forte); width: 100%; }
+.tempo-trilho-cheio { background: var(--acento); width: var(--cheio, 0%); transition: width 700ms var(--ease); }
+.tempo-anos { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.tempo-anos li { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); }
+.tempo-ano { display: flex; flex-direction: column; align-items: center; gap: var(--e2); background: none; border: 0; padding: 12px var(--e1) var(--e1); font: inherit; color: var(--texto-3); cursor: pointer; transition: color var(--rapido); }
+.tempo-ano::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--fundo); border: 2px solid var(--linha-forte); transition: transform 300ms var(--ease), background 300ms, border-color 300ms; margin-top: -5px; }
+.tempo-ano.passou::before { border-color: var(--acento); background: var(--acento); }
+.tempo-ano--obra::before { border-style: dashed; }
+.tempo-ano[aria-pressed="true"]::before { transform: scale(1.5); background: var(--acento); border-color: var(--acento); box-shadow: 0 0 0 6px color-mix(in srgb, var(--acento) 22%, transparent); }
+.tempo-ano:hover, .tempo-ano[aria-pressed="true"] { color: var(--texto); }
+.tempo-ano-num { font-family: var(--fonte-titulo); font-size: 19px; line-height: 1; font-variant-numeric: lining-nums; }
+.tempo-ano-qtd { font-size: 12px; color: var(--texto-3); white-space: nowrap; }
+.tempo-ano:focus-visible, .tempo-passo:focus-visible, .tempo-obra:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
 
-/* Outras locações e conversa */
+.tempo-paineis { margin-top: var(--e7); }
+.tempo-painel + .tempo-painel { margin-top: var(--e8); }
+.js .tempo.interativo .tempo-painel { display: none; margin: 0; }
+.js .tempo.interativo .tempo-painel.ativa { display: block; }
+.tempo-painel-topo { display: flex; align-items: flex-end; gap: var(--e6); flex-wrap: wrap; padding-bottom: var(--e5); border-bottom: 1px solid var(--linha); margin-bottom: var(--e6); }
+.tempo-painel-ano { font-family: var(--fonte-titulo); font-size: clamp(72px, 11vw, 160px); line-height: 0.8; margin: 0; color: var(--texto); font-variant-numeric: lining-nums; }
+.tempo-painel[data-periodo="2027"] .tempo-painel-ano { color: var(--acento); }
+.port-tempo .tempo-resumo { margin: 0; max-width: 40ch; color: var(--texto-2); }
+.tempo-resumo strong { color: var(--texto); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+.tempo-obras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--e6); }
+.tempo-obra { display: grid; gap: var(--e2); text-decoration: none; color: var(--texto); }
+.tempo-obra-vis { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--raio-foto); background: var(--superficie); }
+.tempo-obra-vis img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease); }
+.tempo-obra:hover .tempo-obra-vis img { transform: scale(1.04); }
+.tempo-obra-placa { display: flex; align-items: flex-end; height: 100%; padding: var(--e4); color: var(--texto-3); gap: var(--e1); }
+.tempo-obra-placa span { font-family: var(--fonte-titulo); font-size: 48px; line-height: 0.9; color: var(--texto); }
+.tempo-obra-nome { font-family: var(--fonte-titulo); font-size: 22px; line-height: 1.2; margin-top: var(--e2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--rapido); }
+.tempo-obra:hover .tempo-obra-nome { text-decoration-color: var(--acento); }
+.tempo-obra-dados { font-size: 14px; color: var(--texto-3); font-variant-numeric: lining-nums; }
+
+/* entrada animada do painel */
+.tempo-painel.ativa .tempo-painel-ano { animation: tempo-ano-entra 700ms var(--ease) both; }
+.tempo-painel.ativa .tempo-resumo { animation: tempo-sobe 600ms var(--ease) 120ms both; }
+.tempo-painel.ativa .tempo-obra-item { animation: tempo-sobe 650ms var(--ease) both; animation-delay: calc(200ms + var(--i, 0) * 110ms); }
+.tempo-painel.vai-esq.ativa .tempo-painel-ano { animation-name: tempo-ano-entra-esq; }
+@keyframes tempo-ano-entra { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes tempo-ano-entra-esq { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes tempo-sobe { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
 .port-outras-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); }
 .port-outras h2 { margin: 0; }
 .port-outras-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
@@ -78,13 +116,21 @@ li[data-situacao="obra"] .obra-botao-nome { color: var(--acento); }
   .js .port-fichas.interativo .obra { display: grid; }
   .js .port-fichas.interativo .obra[hidden] { display: none; }
   .js .port-fichas.interativo .obra + .obra { margin-top: var(--e8); }
-  .linha-tempo { padding: 0 var(--e3); }
-  .linha-tempo-eixo { height: 170px; }
-  .marco-ano:nth-child(odd) .marco-rotulo { top: calc(100% + var(--e3)); }
-  .marco-ano:nth-child(even) .marco-rotulo { top: calc(100% + var(--e6)); }
+  .tempo-regua { grid-template-columns: minmax(0, 1fr); }
+  .tempo-passo { display: none; }
+  .tempo-trilho { margin: 0; height: auto; overflow-x: auto; scrollbar-width: none; }
+  .tempo-trilho::before, .tempo-trilho-cheio { display: none; }
+  .tempo-anos { position: static; display: flex; gap: var(--e2); padding: var(--e2) 0; }
+  .tempo-anos li { position: static; transform: none; flex: none; }
+  .tempo-ano { min-width: 64px; padding: var(--e2); border: 1px solid var(--linha); border-radius: var(--raio); }
+  .tempo-ano::before { display: none; }
+  .tempo-ano[aria-pressed="true"] { border-color: var(--acento); }
+  .tempo-obras { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .port-fichas.interativo .obra.ativa { animation: none; }
+  .tempo-painel.ativa .tempo-painel-ano, .tempo-painel.ativa .tempo-resumo, .tempo-painel.ativa .tempo-obra-item { animation: none; }
+  .tempo-trilho-cheio, .tempo-ano::before, .tempo-obra-vis img { transition: none; }
 }
 @media (min-width: 901px) {
   .obra-foto img, .obra-placa { max-height: 46vh; width: 100%; }

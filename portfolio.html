@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css?v=r04">
-  <link rel="stylesheet" href="portfolio.css?v=r04c">
+  <link rel="stylesheet" href="portfolio.css?v=r04d">
 </head>
 <body class="pagina-portfolio">
 
@@ -270,18 +270,141 @@
   <section class="secao port-tempo" aria-labelledby="tempo-titulo">
     <div class="contem">
       <h2 id="tempo-titulo">De 2012 a 2027, obra por obra</h2>
-      <p>O tamanho de cada ponto acompanha a área construída; toque em um ponto para abrir a obra.</p>
-      <div class="linha-tempo">
-        <ol class="linha-tempo-eixo">
-          <li class="marco-ano" style="--x:0.0%"><div class="marco-pontos"><button type="button" class="marco" data-obra="nidec" style="--t:25px" aria-label="Nidec, 7.600 m²"></button></div><span class="marco-rotulo">2012</span></li>
-          <li class="marco-ano" style="--x:46.67%"><div class="marco-pontos"><button type="button" class="marco" data-obra="vin2" style="--t:34px" aria-label="Ascenty, Data Center Vinhedo 2, 25.000 m²"></button><button type="button" class="marco" data-obra="vin1" style="--t:33px" aria-label="Ascenty, Data Center Vinhedo 1, 23.000 m²"></button><button type="button" class="marco" data-obra="pln" style="--t:25px" aria-label="Ascenty, Data Center Paulínia, 7.600 m²"></button></div><span class="marco-rotulo">2019</span></li>
-          <li class="marco-ano" style="--x:60.0%"><div class="marco-pontos"><button type="button" class="marco" data-obra="cosmo1" style="--t:23px" aria-label="Cosmo Cosméticos, unidade 1, 5.500 m²"></button></div><span class="marco-rotulo">2021</span></li>
-          <li class="marco-ano" style="--x:73.33%"><div class="marco-pontos"><button type="button" class="marco" data-obra="sp4" style="--t:25px" aria-label="Ascenty, Data Center São Paulo 4, 8.000 m²"></button></div><span class="marco-rotulo">2023</span></li>
-          <li class="marco-ano" style="--x:80.0%"><div class="marco-pontos"><button type="button" class="marco" data-obra="cosmo2" style="--t:32px" aria-label="Cosmo Cosméticos, unidade 2, 19.000 m²"></button></div><span class="marco-rotulo">2024</span></li>
-          <li class="marco-ano" style="--x:86.67%"><div class="marco-pontos"><button type="button" class="marco" data-obra="age" style="--t:23px" aria-label="AGE do Brasil, 5.000 m²"></button></div><span class="marco-rotulo">2025</span></li>
-          <li class="marco-ano" style="--x:93.33%"><div class="marco-pontos"><button type="button" class="marco" data-obra="dux" style="--t:36px" aria-label="DUX, 30.000 m²"></button></div><span class="marco-rotulo">2026</span></li>
-          <li class="marco-ano" style="--x:100.0%"><div class="marco-pontos"><button type="button" class="marco marco--obra" data-obra="vin03" style="--t:34px" aria-label="Ascenty, Data Center VIN03, 26.000 m²"></button></div><span class="marco-rotulo">2027</span></li>
-        </ol>
+      <p>Escolha um ano para ver as obras entregues nele.</p>
+      <div class="tempo">
+        <div class="tempo-regua">
+          <button type="button" class="tempo-passo" data-passo="-1" aria-label="Ano anterior">←</button>
+          <div class="tempo-trilho">
+            <span class="tempo-trilho-cheio" aria-hidden="true"></span>
+            <ol class="tempo-anos" aria-label="Anos">
+              <li style="--x:0.0%"><button type="button" class="tempo-ano" data-periodo="2012" data-x="0.0" aria-controls="ano-2012" aria-pressed="true"><span class="tempo-ano-num">2012</span><span class="tempo-ano-qtd">1 obra</span></button></li>
+              <li style="--x:46.67%"><button type="button" class="tempo-ano" data-periodo="2019" data-x="46.67" aria-controls="ano-2019" aria-pressed="false"><span class="tempo-ano-num">2019</span><span class="tempo-ano-qtd">3 obras</span></button></li>
+              <li style="--x:60.0%"><button type="button" class="tempo-ano" data-periodo="2021" data-x="60.0" aria-controls="ano-2021" aria-pressed="false"><span class="tempo-ano-num">2021</span><span class="tempo-ano-qtd">1 obra</span></button></li>
+              <li style="--x:73.33%"><button type="button" class="tempo-ano" data-periodo="2023" data-x="73.33" aria-controls="ano-2023" aria-pressed="false"><span class="tempo-ano-num">2023</span><span class="tempo-ano-qtd">1 obra</span></button></li>
+              <li style="--x:80.0%"><button type="button" class="tempo-ano" data-periodo="2024" data-x="80.0" aria-controls="ano-2024" aria-pressed="false"><span class="tempo-ano-num">2024</span><span class="tempo-ano-qtd">1 obra</span></button></li>
+              <li style="--x:86.67%"><button type="button" class="tempo-ano" data-periodo="2025" data-x="86.67" aria-controls="ano-2025" aria-pressed="false"><span class="tempo-ano-num">2025</span><span class="tempo-ano-qtd">1 obra</span></button></li>
+              <li style="--x:93.33%"><button type="button" class="tempo-ano" data-periodo="2026" data-x="93.33" aria-controls="ano-2026" aria-pressed="false"><span class="tempo-ano-num">2026</span><span class="tempo-ano-qtd">1 obra</span></button></li>
+              <li style="--x:100.0%"><button type="button" class="tempo-ano tempo-ano--obra" data-periodo="2027" data-x="100.0" aria-controls="ano-2027" aria-pressed="false"><span class="tempo-ano-num">2027</span><span class="tempo-ano-qtd">em obra</span></button></li>
+            </ol>
+          </div>
+          <button type="button" class="tempo-passo" data-passo="1" aria-label="Próximo ano">→</button>
+        </div>
+        <div class="tempo-paineis" aria-live="polite">
+          <section class="tempo-painel" id="ano-2012" data-periodo="2012" aria-label="Obras de 2012">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2012</p>
+              <p class="tempo-resumo">Obra entregue no ano: <strong data-m2="7600">7.600</strong> m². Acumulado desde 2012: <strong data-m2="7600">7.600</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-nidec" data-obra="nidec">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/nidec.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">Nidec</span>
+              <span class="tempo-obra-dados">Galpão industrial · Vinhedo/SP · 7.600 m² · 17 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2019" data-periodo="2019" aria-label="Obras de 2019">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2019</p>
+              <p class="tempo-resumo">Obras entregues no ano: <strong data-m2="55600">55.600</strong> m². Acumulado desde 2012: <strong data-m2="63200">63.200</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-vin2" data-obra="vin2">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/ascenty-vinhedo.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">Ascenty, Data Center Vinhedo 2</span>
+              <span class="tempo-obra-dados">Data center · Vinhedo/SP · 25.000 m² · 15 anos</span>
+            </a></li>
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-vin1" data-obra="vin1">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/ascenty-vinhedo.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">Ascenty, Data Center Vinhedo 1</span>
+              <span class="tempo-obra-dados">Data center · Vinhedo/SP · 23.000 m² · 15 anos</span>
+            </a></li>
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-pln" data-obra="pln">
+              <span class="tempo-obra-vis"><span class="tempo-obra-placa"><span>7.600</span> m²</span></span>
+              <span class="tempo-obra-nome">Ascenty, Data Center Paulínia</span>
+              <span class="tempo-obra-dados">Data center · Paulínia/SP · 7.600 m² · 15 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2021" data-periodo="2021" aria-label="Obras de 2021">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2021</p>
+              <p class="tempo-resumo">Obra entregue no ano: <strong data-m2="5500">5.500</strong> m². Acumulado desde 2012: <strong data-m2="68700">68.700</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-cosmo1" data-obra="cosmo1">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/cosmo.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">Cosmo Cosméticos, unidade 1</span>
+              <span class="tempo-obra-dados">Galpão industrial · Vinhedo/SP · 5.500 m² · 10 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2023" data-periodo="2023" aria-label="Obras de 2023">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2023</p>
+              <p class="tempo-resumo">Obra entregue no ano: <strong data-m2="8000">8.000</strong> m². Acumulado desde 2012: <strong data-m2="76700">76.700</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-sp4" data-obra="sp4">
+              <span class="tempo-obra-vis"><span class="tempo-obra-placa"><span>8.000</span> m²</span></span>
+              <span class="tempo-obra-nome">Ascenty, Data Center São Paulo 4</span>
+              <span class="tempo-obra-dados">Data center · Osasco/SP · 8.000 m² · 15 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2024" data-periodo="2024" aria-label="Obras de 2024">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2024</p>
+              <p class="tempo-resumo">Obra entregue no ano: <strong data-m2="19000">19.000</strong> m². Acumulado desde 2012: <strong data-m2="95700">95.700</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-cosmo2" data-obra="cosmo2">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/cosmo.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">Cosmo Cosméticos, unidade 2</span>
+              <span class="tempo-obra-dados">Galpão industrial · Vinhedo/SP · 19.000 m² · 12 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2025" data-periodo="2025" aria-label="Obras de 2025">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2025</p>
+              <p class="tempo-resumo">Obra entregue no ano: <strong data-m2="5000">5.000</strong> m². Acumulado desde 2012: <strong data-m2="100700">100.700</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-age" data-obra="age">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/age.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">AGE do Brasil</span>
+              <span class="tempo-obra-dados">Galpão industrial · Vinhedo/SP · 5.000 m² · 10 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2026" data-periodo="2026" aria-label="Obras de 2026">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2026</p>
+              <p class="tempo-resumo">Obra entregue no ano: <strong data-m2="30000">30.000</strong> m². Acumulado desde 2012: <strong data-m2="130700">130.700</strong> m².</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-dux" data-obra="dux">
+              <span class="tempo-obra-vis"><img src="assets/img/obras/dux.webp" alt="" width="345" height="255" loading="lazy"></span>
+              <span class="tempo-obra-nome">DUX</span>
+              <span class="tempo-obra-dados">Galpão industrial · Vinhedo/SP · 30.000 m² · 15 anos</span>
+            </a></li>
+            </ul>
+          </section>
+          <section class="tempo-painel" id="ano-2027" data-periodo="2027" aria-label="Obras de 2027">
+            <div class="tempo-painel-topo">
+              <p class="tempo-painel-ano" aria-hidden="true">2027</p>
+              <p class="tempo-resumo">Em construção: <strong>26.000 m²</strong>, entrega prevista para junho de 2027.</p>
+            </div>
+            <ul class="tempo-obras">
+            <li class="tempo-obra-item"><a class="tempo-obra" href="#obra-vin03" data-obra="vin03">
+              <span class="tempo-obra-vis"><span class="tempo-obra-placa"><span>26.000</span> m²</span></span>
+              <span class="tempo-obra-nome">Ascenty, Data Center VIN03</span>
+              <span class="tempo-obra-dados">Data center · Vinhedo/SP · 26.000 m² · 15 anos</span>
+            </a></li>
+            </ul>
+          </section>
+        </div>
       </div>
     </div>
   </section>
@@ -334,6 +457,6 @@
 
 <script src="config.js?v=r04"></script>
 <script src="app.js?v=r04"></script>
-<script src="portfolio.js?v=r04c"></script>
+<script src="portfolio.js?v=r04d"></script>
 </body>
 </html>
